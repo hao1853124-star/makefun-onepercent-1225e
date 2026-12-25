@@ -30,6 +30,12 @@ def last_line() -> str:
         raise ValueError("last line contains a double space")
     if len(line.split()) > 24:
         raise ValueError("too many words for one percent of battery")
+    if ";" not in line:
+        raise ValueError("last line needs its semicolon turn before the plea")
+    if line[-1] not in ".!?":
+        raise ValueError("last line must end with terminal punctuation")
+    if " your " not in line.lower():
+        raise ValueError("phone should address its owner ('your ...')")
     return line
 
 
